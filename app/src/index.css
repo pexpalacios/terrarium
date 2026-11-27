@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Chango&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Chango&display=swap');
+@config "../tailwind.config.cjs";
 @import "tailwindcss";
 
 :root {
@@ -23,14 +24,21 @@
 }
 
 @theme {
+	--color-brown-dark: #4c3125;
+	--color-brown-med: #634231;
+	--color-brown-light: #7c513c;
+	--color-green-dark: #849F49FF;
+	--color-green-med: #C4D05CFF;
+	--color-green-light: #f2eec8;
+	--color-yellow-dark: #DD9230FF;
+	--color-yellow-med: #F0DB62FF;
+	--color-yellow-light: #faf0e5;
+	--color-gold-dark: #b7945e;
+	--color-gold-light: #c6a670;
 	--color-background-tone-1-light: #f0e3d5;
 	--color-background-tone-2-light: #e8d2be;
 	--color-background-tone-1-dark: #47423d;
 	--color-background-tone-2-dark: #38332f;
-	--color-brown-dark: #7a562c;
-	--color-brown-light: #ad6d4c;
-	--color-green-light: #e6eebe;
-	--color-green-dark: #97b555;
 	--color-green-gradient-dark: #52a354;
 	--color-green-gradient-light: #b7e685;
 
@@ -43,13 +51,14 @@
 
 	--font-chango: "Chango", sans-serif;
   	--font-balsamiq: "Balsamiq Sans", sans-serif;
+
 }
 
 /* Singular components */
 .button-side-menu {
-  background-image: linear-gradient(var(--color-green-gradient-light), var(--color-green-gradient-dark));
-  border: 0;
-  border-radius: 1rem;
+  background-image: radial-gradient(at 50% 100%, var(--color-yellow-med), var(--color-yellow-dark));
+  border: 0.3rem solid var(--color-yellow-light);
+  border-radius: 4rem;
   color: #fff;
   cursor: pointer;
   display: inline-block;
@@ -68,7 +77,7 @@
 
 .button-side-menu:before {
   background-color: initial;
-  background-image: linear-gradient(#fff 0, rgba(255, 255, 255, 0) 100%);
+  background-image: linear-gradient(var(--color-yellow-light) 0, rgba(255, 255, 255, 0) 100%);
   border-radius: 125px;
   content: "";
   height: 50%;
@@ -81,9 +90,11 @@
 }
 
 .button-side-menu:hover {
-  box-shadow: rgba(255, 255, 255, .2) 0 3px 15px inset, rgba(0, 0, 0, .1) 0 3px 5px, rgba(0, 0, 0, .1) 0 10px 13px;
+  box-shadow: var(--color-yellow-med) 0 3px 15px inset, var(--color-yellow-light) 0 3px 5px, var(--color-yellow-light) 0 0 0;
   transform: scale(1.05);
 }
+
+
 
 @media (min-width: 768px) {
   .button-side-menu {
@@ -103,6 +114,35 @@
         opacity: 1;
     }
 }
+
 .slidein {
 	animation: slidein 0.3s ease-out;
+}
+
+@keyframes slidein-left {
+    from {
+        transform: translateX(-100%);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.slidein-left {
+	animation: slidein-left 0.3s ease-out;
+}
+
+.diagonal-bg {
+    background-image: repeating-linear-gradient(
+        20deg,
+        var(--color-green-dark) 0,
+        var(--color-green-dark) 30px,
+        transparent 30px,
+        transparent 70px
+    );
+    background-size: vh ;
+    background-attachment: fixed;
+
 }

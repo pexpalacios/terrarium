@@ -5,15 +5,19 @@
 		"locations": ["flower_field"],
 		"time": ["sunset", "night"],
 		"weather": ["cloudy", "rainy"],
-		"probability": 0.5
+		"probability": 0.5,
+		"image": "ph-ladybug.png",
+		"locked": "lol.png"
 	},
 	"bug_01": {
-		"name": "beetle",
+		"name": "bee",
 		"color": "#332d29",
 		"locations": ["flower_field"],
 		"time": ["dawn", "noon", "sunset", "night"],
 		"weather": ["sunny", "cloudy", "rainy"],
-		"probability": 1
+		"probability": 1,
+		"image": "ph-bee.png",
+		"locked": "lol.png"
 	},
 	"bug_02": {
 		"name": "snail",
@@ -21,7 +25,9 @@
 		"locations": ["flower_field"],
 		"time": ["dawn", "noon", "sunset", "night"],
 		"weather": ["rainy"],
-		"probability": 1
+		"probability": 1,
+		"image": "ph-snail.png",
+		"locked": "lol.png"
 	},
 	"bug_03": {
 		"name": "dragonfly",
@@ -29,6 +35,8 @@
 		"locations": ["flower_field"],
 		"time": ["dawn", "noon"],
 		"weather": ["sunny"],
-		"probability": 0.8
+		"probability": 0.8,
+		"image": "ph-dragonfly.png",
+		"locked": "lol.png"
 	}
 }

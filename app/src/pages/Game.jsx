@@ -13,6 +13,8 @@ import { createClock, advanceClock, getPeriod, formatTime, formatDuration } from
 import { INITIAL_WEATHER, advanceWeather, WEATHER_INFO } from '../systems/weather.js'
 import { rollSpawns, ALL_BUGS } from '../systems/spawn.js'
 
+import Catalogue from './Catalogue.jsx'
+
 
 // load scene and dialogue nodes only
 const modules = import.meta.glob('../content/text/{scenes_*.json,dialogues_*.json}', {
@@ -43,10 +45,16 @@ const choiceLabel = (choice) => {
 	return (`${choice.text}${duration}${hint}`);
 }
 
+
+// 
+// MAIN GAME FUNCTION 
+// 
+
 function Game() {
 	const { t } = useTranslation();
 	const [nodeId, setNodeId] = useState(idFromHash);
 	const [state, setState] = useState({});
+	const [activeMenu, setActiveMenu] = useState(null);
 	const [world, setWorld] = useState(createWorld);
 	const sceneRef = useRef(null);
 	const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -57,7 +65,6 @@ function Game() {
 	const [spawns, setSpawns] = useState([]);
 	const [catalogue, setCatalogue] = useState({});
 	const [announcement, setAnnouncement] = useState(null);
-	const catalogueRef = useRef(null);
 
 	// get current node from hash
 	useEffect(() => {
@@ -72,6 +79,13 @@ function Game() {
 	}, [nodeId]);
 
 	const currentNode = nodes[nodeId];
+
+	const openMenu = (menu) => {
+		setSidebarOpen(false);
+		setActiveMenu(menu);
+	};
+
+	const closeMenu = () => setActiveMenu(null);
 
 	// get location
 	useEffect(() => {
@@ -143,14 +157,15 @@ function Game() {
 	const isDialogue = !!currentNode.speaker;
 
 	//get background image
+	const base = import.meta.env.BASE_URL;
 	const locationDefaultImage = location?.[`${world.weather}-${period}`] ?? null;
 	const sceneImage = currentNode.image && currentNode.image.trim() !== ''
 		? currentNode.image
 		: locationDefaultImage;
 	const sceneBackground = sceneImage
-		? { backgroundImage: 'url(/img/' + sceneImage + ')' }
+		? { backgroundImage: `url(${base}img/` + sceneImage + ')' }
 		: undefined;
-	const spriteSrc = currentNode.sprite ? '/img/' + currentNode.sprite : null;
+	const spriteSrc = currentNode.sprite ? `${base}img/` + currentNode.sprite : null;
 
 	return (
 		<main className="min-h-screen m-0 flex flex-row gap-0 text-text-normal">
@@ -163,57 +178,30 @@ function Game() {
 					onClick={() => setSidebarOpen(false)}
 				></button>
 			)}
-			<dialog ref={catalogueRef}
-				className="m-auto w-11/12 max-w-lg rounded-xl border-4 border-brown-light bg-background-tone-1-light p-6 text-brown-light backdrop:bg-black/50">
-				<h2 className="font-chango text-xl">Catalogue</h2>
-				<ul className="mt-4 flex justify-between gap-2 flex-wrap">
-					{ALL_BUGS.map((bug) => {
-						const count = catalogue[bug.id] ?? 0;
-						return (
-							<li key={bug.id} className="flex flex-col gap-3">
-								<span
-									className="h-20 w-20 flex-auto shrink-0 rounded"
-									style={{ backgroundColor: count > 0 ? bug.color : '#999' }}
-								></span>
-								<span className="left-0 font-balsamiq">
-									{count > 0 ? bug.name : '???'}
-									{count > 0 && <span className="font-chango">×{count}</span>}
-								</span>
-							</li>
-						);
-					})}
-				</ul>
-				<button type="button" className="button-side-menu font-chango mt-6"
-					onClick={() => catalogueRef.current?.close()}>
-					Close
-				</button>
-			</dialog>
-
 			{/* aside will be a sidebar with a menu button on mobile and fixed in tablet/pc */}
 			<aside id="side-menu"
 				className={[
-					'fixed inset-y-0 left-0 z-40 w-3/4 bg-background-tone-2-light border-r-4 border-brown-light',
+					'fixed inset-y-0 left-0 z-40 w-3/4 bg-gradient-to-t from-green-dark to-green-med',
 					'flex flex-col overflow-auto transition-transform duration-300',
 					sidebarOpen 
 					? 'translate-x-0' 
 					: '-translate-x-full',
-					'md:static md:translate-x-0 md:w-1/4 md:min-h-screen md:flex-shrink-0'
+					'md:static md:translate-x-0 md:min-w-1/4 md:max-w-1/6 md:min-h-screen md:flex-shrink-0'
 				].join(' ')}
 			>
-				<div id="pc-image" className="min-h-1/3 border-b-6 border-brown-light md:shrink-0">
+				<div id="pc-image" className="min-h-1/3 border-b-6 border-brown-light md:shrink-0 diagonal-bg">
 					<img></img>
 				</div>
 				<div id="menu" className="flex flex-col justify-center text-center p-4 gap-2">
-					<button className="button-side-menu font-chango"
-						onClick={() => { setSidebarOpen(false); catalogueRef.current?.showModal(); }}>
+					<button className="button-side-menu font-chango" onClick={() => openMenu('catalogue')}>
 						Catalogue
 					</button>
-					<button className="button-side-menu font-chango">Bag</button>
-					<button className="button-side-menu font-chango">Save</button>
-					<button className="button-side-menu font-chango">Export</button>
+					<button className="button-side-menu font-chango" onClick={() => openMenu('journal')}>Journal</button>
+					<button className="button-side-menu font-chango" onClick={() => openMenu('bag')}>Bag</button>
 				</div>
-				<div id="minimap" className="border-t-6 border-brown-light ">
+				<div id="minimap" className="border-t-6 min-h-full border-brown-light diagonal-bg">
 					<img></img>
+					<p>aaaaaaaaaa</p>
 				</div>
 			</aside>
 
@@ -301,10 +289,9 @@ function Game() {
 											key={spot.id}
 											type="button"
 											onClick={() => catchBug(spot.id)}
-											style={{left: `${spot.x}%`, top: `${spot.y}%`, backgroundColor: spawn.bug.color}}
-											className="absolute -translate-x-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs text-white"
+											style={{left: `${spot.x}%`, top: `${spot.y}%`, backgroundImage: `url(${base}img/${spawn.bug.image})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center'}}
+											className="absolute -translate-x-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs text-white min-h-12 min-w-12"
 										>
-											{spawn.bug.name}
 										</button>
 									)
 								})}
@@ -338,6 +325,28 @@ function Game() {
 					<p className="uppercase font-balsamiq text-sm text-center">Link or credits or something. Version 0.0.0 {t('footer')}</p>
 				</footer>
 			</section>
+			{activeMenu && (
+			<dialog open className="fixed inset-0 z-[100] m-0 h-screen w-screen max-h-none max-w-none border-0 bg-black/10 p-4 pl-0"
+				onClick={(e) => {
+				if (e.target === e.currentTarget) 
+					closeMenu();
+				}}
+			>
+				<div className="h-full w-2/3" onClick={(e) => e.stopPropagation()}>
+				{activeMenu === 'catalogue' && (
+					<Catalogue catalogue={catalogue} onClose={closeMenu} />
+				)}
+				{activeMenu === 'bag' && (
+					<div className="rounded-xl border-4 border-brown-light bg-background-tone-1-light p-6 text-brown-light">
+					<h2 className="font-chango text-xl">Bag</h2>
+					<button type="button" className="button-side-menu font-chango mt-6" onClick={closeMenu}>
+						Close
+					</button>
+					</div>
+				)}
+				</div>
+			</dialog>
+			)}
 		</main>
 	)
 }
