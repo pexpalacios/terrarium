@@ -11,13 +11,15 @@
 		"alt": "for the image",
 		"choices": [
 			{ 
-				"text": "1) Look for bugs", 
+				"text": "Look for bugs",
+				"icon": "fa-solid fa-magnifying-glass",
 				"time": 15,
 				"hint": "Increases chances of bug spawn",
 				"target": "scene_01" 
 			},
 			{ 
-				"text": "2) Approach person",
+				"text": "Approach person",
+				"icon": "fa-solid fa-comments",
 				"time": 0, 
 				"target": "dialogue 00" 
 			}
@@ -33,13 +35,15 @@
 		"alt": "for the image",
 		"choices": [
 			{ 
-				"text": "1) Look for bugs", 
+				"text": "Look for bugs", 
+				"icon": "fa-solid fa-magnifying-glass",
 				"time": 20,
 				"hint": "Increases chances of bug spawn",
 				"target": "scene_01" 
 			},
 			{ 
-				"text": "2) Rest",
+				"text": "Rest",
+				"icon": "fa-solid fa-mug-hot",
 				"time": 5,
 				"target": "scene_01" 
 			}

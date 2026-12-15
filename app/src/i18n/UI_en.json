@@ -1,7 +1,20 @@
 {
-	"text": "haha",
 	"bug": {
 		"caught": "You caught a {{name}}!",
 		"first": "New bug! You caught a {{name}} for the first time!"
+	},
+	"init-menu": {
+		"undertitle": "First, create your bugcatcher",
+		"face-items": "Face",
+		"hair-items": "Hair",
+		"top-items": "Top",
+		"bottom-items": "Bottom",
+		"feet-items": "Feet"
+	},
+	"buttons": {
+		"import": "Import save",
+		"save": "Save game",
+		"export": "Export save",
+		"start": "Start game"
 	}
 }

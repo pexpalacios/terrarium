@@ -13,14 +13,15 @@ const base = import.meta.env.BASE_URL;
 
 function Catalogue({ catalogue, onClose }) {
 	return (
-		<div className="h-full rounded-sm border-8 border-l-0 border-brown-light bg-yellow-light p-6 text-brown-light slidein-left">
+		<div className="h-full flex flex-col rounded-sm border-8 border-l-0 border-brown-light bg-yellow-light p-6 text-brown-light slidein-left overflow-hidden">
 			<header className="flex flex-row justify-between items-start">
 				<h2 className="font-chango text-xl">Catalogue</h2>
 				<button type="button" className="font-chango" onClick={onClose}>
 					<FontAwesomeIcon icon="fa-solid fa-reply"/> Close
 				</button>
 			</header>
-			<ul className="mt-4 grid grid-cols-2 gap-6 overflow-auto">
+			{/* I cant make the scrollbar appear a bit to the right, the scrollbar-gutter doesn't work */}
+			<ul className="flex-1 mt-4 grid grid-cols-2 md:grid-cols-4 gap-6 overflow-scroll scrollbar-thumb-yellow-dark">
 				{ALL_BUGS.map((bug) => {
 				const count = catalogue[bug.id] ?? 0;
 				return (

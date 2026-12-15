@@ -1,0 +1,18 @@
+{
+	"face": {
+		"eyes-01": "url",
+		"eyes-02": "url"
+	},
+	"hair": {
+		"hair-01": "url"
+	},
+	"torso": {
+		"shirt": "url"
+	},
+	"legs": {
+		"shorts": "url"
+	},
+	"feet": {
+		"shoes": "url"
+	}
+}

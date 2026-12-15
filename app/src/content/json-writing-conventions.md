@@ -58,9 +58,12 @@
 {
 	"bug_00": {
 		"name": "ladybug",
+		"color": "",
 		"locations": ["location"],
 		"time": ["dawn", "noon", "sunset", "night"],
 		"weather": ["sunny", "cloudy", "rainy"],
-		"probability": 0.5
+		"probability": 0.5,
+		"image": "",
+		"locked": ""
 	}
 }

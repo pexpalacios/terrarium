@@ -8,19 +8,20 @@ import { far } from '@fortawesome/free-regular-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
 library.add(fas, far, fab)
 
-import locations from '../content/locations.json'
+import locations from '../content/locations-list.json'
 import { createClock, advanceClock, getPeriod, formatTime, formatDuration } from '../systems/clock.js'
 import { INITIAL_WEATHER, advanceWeather, WEATHER_INFO } from '../systems/weather.js'
 import { rollSpawns, ALL_BUGS } from '../systems/spawn.js'
 
 import Catalogue from './Catalogue.jsx'
+import PhoneMenu from './PhoneMenu.jsx'
 
 
 // load scene and dialogue nodes only
 const modules = import.meta.glob('../content/text/{scenes_*.json,dialogues_*.json}', {
 	eager: true,
 	import: 'default'
-})
+});
 const nodes = Object.assign({}, ...Object.values(modules));
 const init_id = Object.keys(nodes).find((id) => nodes[id].init);
 
@@ -39,19 +40,55 @@ const createWorld = () => ({
 	weather: INITIAL_WEATHER
 })
 
-const choiceLabel = (choice) => {
-	const duration = choice.time > 0 ? ` (${formatDuration(choice.time)})` : '';
-	const hint = choice.hint ? ` | ${choice.hint}` : '';
-	return (`${choice.text}${duration}${hint}`);
-}
+// const choiceLabel = (choice) => {
+// 	const duration = choice.time > 0 ? ` (${formatDuration(choice.time)})` : '';
+// 	const hint = choice.hint ? ` | ${choice.hint}` : '';
+// 	return (`${choice.text}${duration}${hint}`);
+// }
 
+const stripNumber = (text) => text.replace(/^\s*\d+\)\s*/, '');
+
+function ChoiceList({ choices, onChoose }) {
+	return (
+		<ul className="flex flex-col gap-2">
+			{choices.map((choice, i) => (
+				<li key={choice.target + choice.text}>
+					<button type="button" onClick={() => onChoose(choice)} aria-keyshortcuts={String(i + 1)}
+						className="flex w-full items-center rounded-lg gap-3 bg-none px-3 py-3 text-left font-balsamiq text-brown-med transition-colors hover:border-gold-dark hover:bg-yellow-light focus-visible:outline-3 focus-visible:outline-yellow-dark"
+					>
+						{i < 9 && (
+							<kbd className="hidden size-7 shrink-0 items-center justify-center text-sm font-bold md:inline-flex">
+								{i + 1}
+							</kbd>
+						)}
+						<span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brown-med text-yellow-light">
+							<FontAwesomeIcon icon={choice.icon ?? 'fa-solid fa-chevron-right'} />
+						</span>
+						<span className="min-w-0 flex-1">
+							<span className="block font-bold break-words">{stripNumber(choice.text)}</span>
+							{choice.hint && (
+								<span className="block text-sm text-brown-light break-words">{choice.hint}</span>
+							)}
+						</span>
+						{choice.time > 0 && (
+							<span className="flex shrink-0 items-center gap-1 rounded-full bg-background-tone-2-light px-2 py-1 text-xs">
+								<FontAwesomeIcon icon="fa-regular fa-clock" />
+								{formatDuration(choice.time)}
+							</span>
+						)}
+					</button>
+				</li>
+			))}
+		</ul>
+	);
+}
 
 // 
 // MAIN GAME FUNCTION 
 // 
 
 function Game() {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const [nodeId, setNodeId] = useState(idFromHash);
 	const [state, setState] = useState({});
 	const [activeMenu, setActiveMenu] = useState(null);
@@ -65,6 +102,15 @@ function Game() {
 	const [spawns, setSpawns] = useState([]);
 	const [catalogue, setCatalogue] = useState({});
 	const [announcement, setAnnouncement] = useState(null);
+	const [toast, setToast] = useState(null);
+	const [theme, setTheme] = useState(() => {
+		try {
+			return localStorage.getItem('theme')
+				?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+		} catch {
+			return 'light';
+		}
+	});
 
 	// get current node from hash
 	useEffect(() => {
@@ -87,6 +133,28 @@ function Game() {
 
 	const closeMenu = () => setActiveMenu(null);
 
+	// 
+	useEffect(() => {
+		const onKeyDown = (e) => {
+			if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) 
+				return;
+			if (e.target.closest?.('input, textarea, select')) 
+				return;
+			if (e.key === 'Escape') 
+			{
+				setActiveMenu(null);
+				return;
+			}
+			if (activeMenu) 
+				return;
+			const n = Number(e.key);
+			if (Number.isInteger(n) && n >= 1 && n <= 9 && choices[n - 1])
+				choose(choices[n - 1]);
+		};
+		window.addEventListener('keydown', onKeyDown);
+		return () => window.removeEventListener('keydown', onKeyDown);
+	});
+
 	// get location
 	useEffect(() => {
 		if (currentNode?.location)
@@ -105,6 +173,30 @@ function Game() {
 		window.location.hash = choice.target;
 	}
 
+	// theme on/off and language
+	useEffect(() => {
+		document.documentElement.classList.toggle('dark', theme === 'dark');
+		try { localStorage.setItem('theme', theme); } catch { /* sin storage, no pasa nada */ }
+	}, [theme]);
+	const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+
+	const lang = (i18n.resolvedLanguage ?? 'en').slice(0, 2);
+	const toggleLang = () => i18n.changeLanguage(lang === 'es' ? 'en' : 'es');
+
+
+	// save, load and export game
+	const saveGame = () => {
+		
+	};
+
+	const loadGame = () => {
+		
+	};
+
+	const exportGame = () => {
+		
+	};
+
 	// to be deleted
 	const restart = () => {
 		setState({});
@@ -112,7 +204,7 @@ function Game() {
 		window.location.hash = init_id;
 	}
 
-	//global time and weather
+	// global time and weather
 	const locationKey = currentNode?.location ?? activeLocation;
 	const location = locations[locationKey];
 	const period = getPeriod(world.clock);
@@ -151,6 +243,15 @@ function Game() {
 		)
 	}
 
+	const phoneApps = [
+		{ id: 'catalogue', icon: 'fa-solid fa-bug', label: 'Catalogue', onClick: () => openMenu('catalogue') },
+		{ id: 'journal', icon: 'fa-solid fa-book-open', label: 'Journal', onClick: () => openMenu('journal') },
+		{ id: 'bag', icon: 'fa-solid fa-bag-shopping', label: 'Bag', onClick: () => openMenu('bag') },
+		{ id: 'save', icon: 'fa-solid fa-floppy-disk', label: t('ui.save', 'Save'), onClick: saveGame },
+		{ id: 'load', icon: 'fa-solid fa-folder-open', label: t('ui.load', 'Load'), onClick: loadGame },
+		{ id: 'export', icon: 'fa-solid fa-file-export', label: t('ui.export', 'Export'), onClick: exportGame },
+	]
+
 	const paragraphs = [].concat(currentNode.text);
 	const choices = (currentNode.choices ?? []).filter((e) => hasRequirements(e.requires, state));
 	const finish = choices.length === 0;
@@ -168,7 +269,7 @@ function Game() {
 	const spriteSrc = currentNode.sprite ? `${base}img/` + currentNode.sprite : null;
 
 	return (
-		<main className="min-h-screen m-0 flex flex-row gap-0 text-text-normal">
+		<main className="min-h-screen m-0 flex flex-row gap-0 text-brown-med">
 			{/* component for sidebar, only mobile */}
 			{sidebarOpen && (
 				<button
@@ -181,52 +282,68 @@ function Game() {
 			{/* aside will be a sidebar with a menu button on mobile and fixed in tablet/pc */}
 			<aside id="side-menu"
 				className={[
-					'fixed inset-y-0 left-0 z-40 w-3/4 bg-gradient-to-t from-green-dark to-green-med',
-					'flex flex-col overflow-auto transition-transform duration-300',
-					sidebarOpen 
-					? 'translate-x-0' 
-					: '-translate-x-full',
-					'md:static md:translate-x-0 md:min-w-1/4 md:max-w-1/6 md:min-h-screen md:flex-shrink-0'
+					'flex flex-col overflow-y-auto fixed inset-y-0 left-0 z-40 w-3/4 max-w-sm items-center',
+					'transition-transform duration-300',
+					sidebarOpen ? 'translate-x-0' : '-translate-x-full',
+					'md:sticky md:top-0 md:h-screen md:w-72 lg:w-80 xl:w-96 md:max-w-none md:translate-x-0 md:shrink-0 md:self-start',
+					'bg-gradient-to-t from-green-dark to-green-med'
 				].join(' ')}
 			>
-				<div id="pc-image" className="min-h-1/3 border-b-6 border-brown-light md:shrink-0 diagonal-bg">
-					<img></img>
+				{/* player character sprite*/}
+				<div id="pc-image" className="flex w-full shrink-0 justify-center p-4 diagonal-bg">
+					<img alt="" className="aspect-[3/4] h-[50vh] max-h-120 min-h-48 rounded-xl border-4 border-yellow-light bg-amber-100/50 object-cover shadow-lg" />
 				</div>
-				<div id="menu" className="flex flex-col justify-center text-center p-4 gap-2">
-					<button className="button-side-menu font-chango" onClick={() => openMenu('catalogue')}>
-						Catalogue
-					</button>
-					<button className="button-side-menu font-chango" onClick={() => openMenu('journal')}>Journal</button>
-					<button className="button-side-menu font-chango" onClick={() => openMenu('bag')}>Bag</button>
-				</div>
-				<div id="minimap" className="border-t-6 min-h-full border-brown-light diagonal-bg">
-					<img></img>
-					<p>aaaaaaaaaa</p>
+				{/* phone menu */}
+				<nav id="phone" aria-label="Menu" className="flex w-full flex-1 items-center justify-center p-1 diagonal-bg">
+					<PhoneMenu apps={phoneApps} time={formatTime(world.clock)} background={`${base}img/bg-placeholder.png`} />
+				</nav>
+				{/* minimap */}
+				<div id="minimap" className="w-full shrink-0 p-4 diagonal-bg">
+					<img alt="" className="aspect-[16/10] w-full rounded-xl border-4 border-yellow-light bg-amber-100/50 object-cover shadow-lg" />
 				</div>
 			</aside>
-
+			{/* Game section */}
 			<section id="game" className="bg-background-tone-1-light min-h-screen w-full flex flex-col">
-				<header className="bg-brown-light flex flex-row gap-4 min-h-12 justify-start items-center p-2 text-white">
+				<header className="flex min-h-16 flex-row flex-wrap items-center gap-3 border-b-8 border-brown-light bg-brown-dark px-4 py-3 text-yellow-light md:min-h-20 md:px-8">
+					{/* show sidebar button, only mobile */}
 					<button
 						type="button"
-						className="md:hidden rounded bg-brown-light px-3 py-2 text-white"
+						aria-label="Menu"
+						className="header-info md:hidden"
 						onClick={() => setSidebarOpen(true)}
 					>
 						<FontAwesomeIcon icon="fa-solid fa-bars" />
 					</button>
-					{/* time component */}
-					<div className="flex flex-row gap-4 items-center">
-						<FontAwesomeIcon icon="fa-solid fa-clock" />
-						<p>{formatTime(world.clock)}</p>
+					{/* time / weather / money */}
+					<div className="flex flex-row flex-wrap items-center gap-2 font-balsamiq">
+						<div className="header-info">
+							<FontAwesomeIcon icon="fa-solid fa-clock" className="text-yellow-med" />
+							<p>{formatTime(world.clock)}</p>
+						</div>
+						<div className="header-info">
+							<FontAwesomeIcon icon={weatherInfo.icon} className="text-yellow-med" />
+							<p>{weatherInfo.label}</p>
+						</div>
+						<div className="header-info">
+							<FontAwesomeIcon icon="fa-solid fa-euro" className="text-yellow-med" />
+							<p>00.00</p>
+						</div>
 					</div>
-					<p> | </p>
-					{/* weather component */}
-					<div className="flex flex-row gap-4 items-center">
-						<FontAwesomeIcon icon={weatherInfo.icon} />
-						<p>{weatherInfo.label}</p>
+					{/* language / theme */}
+					<div className="ml-auto flex flex-row items-center gap-2">
+						<button type="button" className="header-info" onClick={toggleLang}
+							aria-label={t('ui.language', 'Change language')} title={t('ui.language', 'Change language')}>
+							<FontAwesomeIcon icon="fa-solid fa-globe" className="relative" />
+							<span className="relative font-chango">{lang.toUpperCase()}</span>
+						</button>
+						<button type="button" className="header-info" onClick={toggleTheme}
+							aria-label={t('ui.theme', 'Change theme')} title={t('ui.theme', 'Change theme')}
+							aria-pressed={theme === 'dark'}>
+							<FontAwesomeIcon icon={theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'} className="relative" />
+						</button>
 					</div>
 				</header>
-
+				{/* Dialogue mode */}
 				{isDialogue ? (
 					<div id="story" className="relative p-8 flex-1 overflow-hidden">
 						<div className="relative w-full min-h-48 bg-background-tone-2-light bg-cover bg-cover bg-repeat-x overflow-hidden" style={sceneBackground}></div>
@@ -249,17 +366,7 @@ function Game() {
 									<p key={i}>{p}</p>
 								))}
 								<nav aria-label="options" className="mt-4">
-									<ul className="flex flex-row gap-2 text-txt-normal">
-										{choices.map((choice) => (
-											<li key={choice.target + choice.text}>
-												<button type="button" onClick={() => choose(choice)}
-												className="w-full text-left text-wrap text-txt-normal"	
-												>
-													{choiceLabel(choice)}
-												</button>
-											</li>
-										))}
-									</ul>
+									<ChoiceList choices={choices} onChoose={choose} />
 								</nav>
 							</div>
 						</article>
@@ -277,6 +384,7 @@ function Game() {
 							</p>
 						)}
 					</div>
+					{/* Story mode */}
 						<div id="story" className="bg-background-tone-2-light p-8 shrink-0">
 							<article id="scene-image" className="relative w-full min-h-48 bg-background-tone-2-light bg-cover bg-cover bg-repeat-x overflow-hidden bg-blue-500"
 								style={sceneBackground}>
@@ -304,27 +412,29 @@ function Game() {
 						</div>
 
 						<div id="buttons" className="bg-background-tone-1-light flex flex-col flex-1 p-4 gap-4 overflow-auto">
-							<nav aria-label="options">
-								<ul>
-									{choices.map((choice) => (
-										<li key={choice.target + choice.text}>
-											<button type="button" onClick={() => choose(choice)}
-											className="w-full text-left text-wrap text-txt-normal"	
-											>
-												{choiceLabel(choice)}
-											</button>
-										</li>
-									))}
-								</ul>
+							<nav aria-label="options" className="mx-auto w-full max-w-3xl">
+								<ChoiceList choices={choices} onChoose={choose} />
 							</nav>
 						</div>
 					</>
 				)}
 
-				<footer className="bg-background-tone-2-light mt-auto">
-					<p className="uppercase font-balsamiq text-sm text-center">Link or credits or something. Version 0.0.0 {t('footer')}</p>
+				<footer className="mt-auto flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t-6 border-brown-light bg-brown-dark px-6 py-4 font-balsamiq text-sm text-yellow-light md:px-8">
+					<p className="flex items-center gap-2 font-chango text-base">
+						<FontAwesomeIcon icon="fa-solid fa-leaf" className="text-green-med" />
+						Terrarium <span className="font-balsamiq text-sm text-yellow-light/70">v0.0.0</span>
+					</p>
+					<p className="text-yellow-light/70">{t('footer')}</p>
 				</footer>
 			</section>
+			<div role="status" aria-live="polite" className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
+				{toast && (
+					<p className="slidein rounded-full border-2 border-brown-light bg-background-tone-1-light px-5 py-2 font-balsamiq text-brown-light shadow-lg">
+						{toast}
+					</p>
+				)}
+			</div>
+			{/* button menus */}
 			{activeMenu && (
 			<dialog open className="fixed inset-0 z-[100] m-0 h-screen w-screen max-h-none max-w-none border-0 bg-black/10 p-4 pl-0"
 				onClick={(e) => {
@@ -332,7 +442,7 @@ function Game() {
 					closeMenu();
 				}}
 			>
-				<div className="h-full w-2/3" onClick={(e) => e.stopPropagation()}>
+				<div className="h-full w-full md:w-1/3" onClick={(e) => e.stopPropagation()}>
 				{activeMenu === 'catalogue' && (
 					<Catalogue catalogue={catalogue} onClose={closeMenu} />
 				)}

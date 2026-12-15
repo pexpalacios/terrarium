@@ -1,4 +1,4 @@
-import bugsData from '../content/bugs.json'
+import bugsData from '../content/bugs-list.json'
 
 const bugs = Object.entries(bugsData).map(([id, bug]) => ({ id, ...bug }));
 export const ALL_BUGS = bugs;

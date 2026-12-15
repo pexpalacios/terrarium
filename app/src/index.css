@@ -52,57 +52,98 @@
 	--font-chango: "Chango", sans-serif;
   	--font-balsamiq: "Balsamiq Sans", sans-serif;
 
+	--shadow-lgreen-sm: 0 3px 0 var(--color-green-light);
+	--shadow-green-sm: 0 3px 0 var(--color-green-med);
+	--shadow-dgreen-sm: 0 3px 0 var(--color-green-dark);
+	--shadow-lbrown-sm: 0 3px 0 var(--color-brown-light);
+	--shadow-brown-sm: 0 3px 0 var(--color-brown-med);
+	--shadow-dbrown-sm: 0 3px 0 var(--color-brown-dark);
+	--shadow-lgreen-lg: 0 5px 0 var(--color-green-light);
+	--shadow-green-lg: 0 5px 0 var(--color-green-med);
+	--shadow-dgreen-lg: 0 5px 0 var(--color-green-dark);
+	--shadow-lbrown-lg: 0 5px 0 var(--color-brown-light);
+	--shadow-brown-lg: 0 5px 0 var(--color-brown-med);
+	--shadow-dbrown-lg: 0 5px 0 var(--color-brown-dark);
 }
 
-/* Singular components */
-.button-side-menu {
-  background-image: radial-gradient(at 50% 100%, var(--color-yellow-med), var(--color-yellow-dark));
-  border: 0.3rem solid var(--color-yellow-light);
-  border-radius: 4rem;
-  color: #fff;
-  cursor: pointer;
-  display: inline-block;
-  font-size: 18px;
-  font-weight: 600;
-  outline: 0;
-  padding: 16px 21px;
-  position: relative;
-  text-align: center;
-  text-decoration: none;
-  transition: all .3s;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer components {
+	.button-side-menu {
+		background-image: radial-gradient(at 50% 100%, var(--color-yellow-med), var(--color-yellow-dark));
+		border: 0.3rem solid var(--color-yellow-light);
+		border-radius: 4rem;
+		color: #fff;
+		cursor: pointer;
+		display: inline-block;
+		font-weight: 600;
+		outline: 0;
+		padding: 0.5rem 1rem;
+		position: relative;
+		text-align: center;
+		text-decoration: none;
+		text-shadow: 0 1px 2px rgb(76 49 37 / 0.5);
+		transition: all .3s;
+		user-select: none;
+		-webkit-user-select: none;
+		touch-action: manipulation;
+	}
+
+	/* el brillo de arriba */
+	.button-side-menu:before {
+		background-color: initial;
+		background-image: linear-gradient(var(--color-yellow-light) 0, rgba(255, 255, 255, 0) 100%);
+		border-radius: 125px;
+		content: "";
+		height: 50%;
+		left: 4%;
+		opacity: .5;
+		pointer-events: none;
+		position: absolute;
+		top: 0;
+		transition: all .3s;
+		width: 92%;
+	}
+
+	.button-side-menu:hover {
+		box-shadow: var(--color-yellow-med) 0 3px 15px inset, var(--color-yellow-light) 0 1px 3px, var(--color-yellow-light) 0 0 0;
+		transform: scale(1.05);
+	}
+
+	.button-side-menu:active {
+		transform: scale(0.97);
+	}
+
+	.button-side-menu:focus-visible {
+		outline: 3px solid var(--color-brown-dark);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.button-side-menu,
+		.button-side-menu:before {
+			transition: none;
+		}
+		.button-side-menu:hover {
+			transform: none;
+		}
+	}
+
+	.header-info {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 1rem;
+		border-radius: 4rem;
+		border: 0.1rem solid var(--color-brown-light);
+		background-color: var(--color-brown-med);
+		padding: 0.5rem 1rem;
+	}
 }
 
-.button-side-menu:before {
-  background-color: initial;
-  background-image: linear-gradient(var(--color-yellow-light) 0, rgba(255, 255, 255, 0) 100%);
-  border-radius: 125px;
-  content: "";
-  height: 50%;
-  left: 4%;
-  opacity: .5;
-  position: absolute;
-  top: 0;
-  transition: all .3s;
-  width: 92%;
-}
-
-.button-side-menu:hover {
-  box-shadow: var(--color-yellow-med) 0 3px 15px inset, var(--color-yellow-light) 0 3px 5px, var(--color-yellow-light) 0 0 0;
-  transform: scale(1.05);
-}
-
-
-
-@media (min-width: 768px) {
-  .button-side-menu {
-    padding: 16px 48px;
-  }
-}
-
+/**************/
 /* Animations */
+/**************/
 
 @keyframes slidein {
     from {

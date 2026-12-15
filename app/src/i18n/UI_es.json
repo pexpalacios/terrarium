@@ -1,3 +1,16 @@
 {
-	"text": "jaja"
+	"bug": {
+		"caught": "¡Has cazado {{name}}!",
+		"first": "¡Nuevo bicho! Has cazado {{name}} por primera vez!"
+	},
+	"init-menu": {
+		"undertitle": "Primera, crea tu cazabichos",
+		"": ""
+	},
+	"buttons": {
+		"import": "Importar partida",
+		"save": "Guardar partida",
+		"export": "Exportar partida",
+		"start": "Empezar a jugar"
+	}
 }
