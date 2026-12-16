@@ -310,7 +310,7 @@ function Game() {
 					closeMenu();
 				}}
 			>
-				<div className="h-full w-full md:w-1/3" onClick={(e) => e.stopPropagation()}>
+				<div className="h-full w-full md:w-250" onClick={(e) => e.stopPropagation()}>
 				{activeMenu === 'catalogue' && (
 					<Catalogue catalogue={catalogue} onClose={closeMenu} />
 				)}
