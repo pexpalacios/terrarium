@@ -16,5 +16,6 @@
 		"save": "Save game",
 		"export": "Export save",
 		"start": "Start game"
-	}
+	},
+	"footer": "blahjablast"
 }

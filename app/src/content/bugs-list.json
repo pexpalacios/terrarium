@@ -1,6 +1,7 @@
 {
 	"bug_00": {
 		"name": "ladybug",
+		"name_es": "una mariquita",
 		"color": "#a12a38",
 		"locations": ["flower_field"],
 		"time": ["sunset", "night"],
@@ -11,6 +12,7 @@
 	},
 	"bug_01": {
 		"name": "bee",
+		"name_es": "una abeja",
 		"color": "#332d29",
 		"locations": ["flower_field"],
 		"time": ["dawn", "noon", "sunset", "night"],

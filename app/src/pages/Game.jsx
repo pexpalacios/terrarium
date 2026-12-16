@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
@@ -8,80 +9,15 @@ import { far } from '@fortawesome/free-regular-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
 library.add(fas, far, fab)
 
+import { useSaves } from '../systems/saves.js'
+import { modules, nodes, idFromHash, hasRequirements } from '../systems/nodes.js'
 import locations from '../content/locations-list.json'
-import { createClock, advanceClock, getPeriod, formatTime, formatDuration } from '../systems/clock.js'
-import { INITIAL_WEATHER, advanceWeather, WEATHER_INFO } from '../systems/weather.js'
-import { rollSpawns, ALL_BUGS } from '../systems/spawn.js'
+import { advanceWeather, WEATHER_INFO, advanceClock, getPeriod, formatTime, getVisuals, createWorld } from '../systems/world.js'
+import { useBugs } from '../systems/bugs.js'
 
 import Catalogue from './Catalogue.jsx'
 import PhoneMenu from './PhoneMenu.jsx'
-
-
-// load scene and dialogue nodes only
-const modules = import.meta.glob('../content/text/{scenes_*.json,dialogues_*.json}', {
-	eager: true,
-	import: 'default'
-});
-const nodes = Object.assign({}, ...Object.values(modules));
-const init_id = Object.keys(nodes).find((id) => nodes[id].init);
-
-const idFromHash = () => {
-	const id = decodeURIComponent(window.location.hash.slice(1));
-	return (nodes[id] ? id : init_id);
-}
-
-// a choice shows only if requirements are met
-const hasRequirements = (requires = {}, state) =>
-	Object.entries(requires).every(([key, value]) => state[key] === value);
-
-//initial time + weather
-const createWorld = () => ({
-	clock: createClock(),
-	weather: INITIAL_WEATHER
-})
-
-// const choiceLabel = (choice) => {
-// 	const duration = choice.time > 0 ? ` (${formatDuration(choice.time)})` : '';
-// 	const hint = choice.hint ? ` | ${choice.hint}` : '';
-// 	return (`${choice.text}${duration}${hint}`);
-// }
-
-const stripNumber = (text) => text.replace(/^\s*\d+\)\s*/, '');
-
-function ChoiceList({ choices, onChoose }) {
-	return (
-		<ul className="flex flex-col gap-2">
-			{choices.map((choice, i) => (
-				<li key={choice.target + choice.text}>
-					<button type="button" onClick={() => onChoose(choice)} aria-keyshortcuts={String(i + 1)}
-						className="flex w-full items-center rounded-lg gap-3 bg-none px-3 py-3 text-left font-balsamiq text-brown-med transition-colors hover:border-gold-dark hover:bg-yellow-light focus-visible:outline-3 focus-visible:outline-yellow-dark"
-					>
-						{i < 9 && (
-							<kbd className="hidden size-7 shrink-0 items-center justify-center text-sm font-bold md:inline-flex">
-								{i + 1}
-							</kbd>
-						)}
-						<span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brown-med text-yellow-light">
-							<FontAwesomeIcon icon={choice.icon ?? 'fa-solid fa-chevron-right'} />
-						</span>
-						<span className="min-w-0 flex-1">
-							<span className="block font-bold break-words">{stripNumber(choice.text)}</span>
-							{choice.hint && (
-								<span className="block text-sm text-brown-light break-words">{choice.hint}</span>
-							)}
-						</span>
-						{choice.time > 0 && (
-							<span className="flex shrink-0 items-center gap-1 rounded-full bg-background-tone-2-light px-2 py-1 text-xs">
-								<FontAwesomeIcon icon="fa-regular fa-clock" />
-								{formatDuration(choice.time)}
-							</span>
-						)}
-					</button>
-				</li>
-			))}
-		</ul>
-	);
-}
+import  ChoiceList from '../components/choices.jsx'
 
 // 
 // MAIN GAME FUNCTION 
@@ -93,74 +29,26 @@ function Game() {
 	const [state, setState] = useState({});
 	const [activeMenu, setActiveMenu] = useState(null);
 	const [world, setWorld] = useState(createWorld);
-	const sceneRef = useRef(null);
 	const [sidebarOpen, setSidebarOpen] = useState(false);
+	const [catalogue, setCatalogue] = useState({});
+	const sceneRef = useRef(null);
+
+	const base = import.meta.env.BASE_URL;
+	const currentNode = nodes[nodeId];
+	const choices = (currentNode.choices ?? []).filter((e) => hasRequirements(e.requires, state));
+	const paragraphs = [].concat(currentNode.text);
+	const finish = choices.length === 0;
+	const isDialogue = !!currentNode.speaker;
+	const period = getPeriod(world.clock);
+	const weatherInfo = WEATHER_INFO[world.weather];
+
+	// hooks
 	const [activeLocation, setActiveLocation] = useState(() => {
 		const firstNodeId = idFromHash();
 		return (nodes[firstNodeId]?.location ?? null);
 	});
-	const [spawns, setSpawns] = useState([]);
-	const [catalogue, setCatalogue] = useState({});
-	const [announcement, setAnnouncement] = useState(null);
-	const [toast, setToast] = useState(null);
-	const [theme, setTheme] = useState(() => {
-		try {
-			return localStorage.getItem('theme')
-				?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-		} catch {
-			return 'light';
-		}
-	});
-
-	// get current node from hash
-	useEffect(() => {
-		const changeHash = () => setNodeId(idFromHash())
-		window.addEventListener('hashchange', changeHash);
-		return () => window.removeEventListener('hashchange', changeHash);
-	}, []);
-
-	// keep focus on changing content
-	useEffect(() => {
-		sceneRef.current?.focus();
-	}, [nodeId]);
-
-	const currentNode = nodes[nodeId];
-
-	const openMenu = (menu) => {
-		setSidebarOpen(false);
-		setActiveMenu(menu);
-	};
-
-	const closeMenu = () => setActiveMenu(null);
-
-	// 
-	useEffect(() => {
-		const onKeyDown = (e) => {
-			if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) 
-				return;
-			if (e.target.closest?.('input, textarea, select')) 
-				return;
-			if (e.key === 'Escape') 
-			{
-				setActiveMenu(null);
-				return;
-			}
-			if (activeMenu) 
-				return;
-			const n = Number(e.key);
-			if (Number.isInteger(n) && n >= 1 && n <= 9 && choices[n - 1])
-				choose(choices[n - 1]);
-		};
-		window.addEventListener('keydown', onKeyDown);
-		return () => window.removeEventListener('keydown', onKeyDown);
-	});
-
-	// get location
-	useEffect(() => {
-		if (currentNode?.location)
-			setActiveLocation(currentNode.location);
-	}, [currentNode?.location]);
-
+	const locationKey = currentNode?.location ?? activeLocation;
+	const location = locations[locationKey];
 	const choose = (choice) => {
 		if (choice.effects)
 			setState((previous) => ({ ...previous, ...choice.effects }));
@@ -172,77 +60,23 @@ function Game() {
 		}
 		window.location.hash = choice.target;
 	}
-
-	// theme on/off and language
-	useEffect(() => {
-		document.documentElement.classList.toggle('dark', theme === 'dark');
-		try { localStorage.setItem('theme', theme); } catch { /* sin storage, no pasa nada */ }
-	}, [theme]);
-	const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-
-	const lang = (i18n.resolvedLanguage ?? 'en').slice(0, 2);
-	const toggleLang = () => i18n.changeLanguage(lang === 'es' ? 'en' : 'es');
-
-
-	// save, load and export game
-	const saveGame = () => {
-		
-	};
-
-	const loadGame = () => {
-		
-	};
-
-	const exportGame = () => {
-		
-	};
-
-	// to be deleted
-	const restart = () => {
-		setState({});
-		setWorld(createWorld());
-		window.location.hash = init_id;
-	}
-
-	// global time and weather
-	const locationKey = currentNode?.location ?? activeLocation;
-	const location = locations[locationKey];
-	const period = getPeriod(world.clock);
-	const weatherInfo = WEATHER_INFO[world.weather];
-	
-	// bug spawn
-	useEffect(() => {
-		setSpawns(rollSpawns(location, locationKey, period, world.weather))
-	}, [locationKey, period, world.weather])
-
-	const catchBug = (spotId) => {
-		const spawn = spawns.find((s) => s.spotId === spotId);
-		if (!spawn)
-			return;
-		const { bug } = spawn;
-		const isNew = !catalogue[bug.id];
-
-		setSpawns((prev) => prev.filter((s) => s.spotId !== spotId));
-		setCatalogue((prev) => ({...prev, [bug.id]: (prev[bug.id] ?? 0) + 1}));
-		setAnnouncement({ bug, isNew });
-	}
-
-	// capture feedback
-	useEffect(() => {
-		if (!announcement)
-			return;
-		const id = setTimeout(() => setAnnouncement(null), 1000);
-		return () => clearTimeout(id);
-	}, [announcement]);
-
-	if (!currentNode) {
-		return (
-			<main>
-				<p>Error: {nodeId} doesn't exist</p>
-			</main>
-		)
-	}
-
+	const { toast, setToast, saveGame, loadGame, exportGame } = useSaves({
+		nodeId, state, world, catalogue, nodes,
+		setState, setWorld, setCatalogue, setSidebarOpen,
+	});
+	const { spawns, announcement, catchBug } = useBugs({
+		location, locationKey, period, weather: world.weather, catalogue, 
+		setCatalogue,
+	});
+	const [theme, setTheme] = useState(() => {
+		try {
+			return localStorage.getItem('theme')
+				?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+		} catch {
+			return 'light';
+		}
+	});
+	const { sceneBackground, spriteSrc } = getVisuals(currentNode, location, world.weather, period);
 	const phoneApps = [
 		{ id: 'catalogue', icon: 'fa-solid fa-bug', label: 'Catalogue', onClick: () => openMenu('catalogue') },
 		{ id: 'journal', icon: 'fa-solid fa-book-open', label: 'Journal', onClick: () => openMenu('journal') },
@@ -252,24 +86,57 @@ function Game() {
 		{ id: 'export', icon: 'fa-solid fa-file-export', label: t('ui.export', 'Export'), onClick: exportGame },
 	]
 
-	const paragraphs = [].concat(currentNode.text);
-	const choices = (currentNode.choices ?? []).filter((e) => hasRequirements(e.requires, state));
-	const finish = choices.length === 0;
-	const isDialogue = !!currentNode.speaker;
+	///// get current node and manage nodes
+	useEffect(() => {
+		const changeHash = () => setNodeId(idFromHash())
+		window.addEventListener('hashchange', changeHash);
+		return () => window.removeEventListener('hashchange', changeHash);
+	}, []);
 
-	//get background image
-	const base = import.meta.env.BASE_URL;
-	const locationDefaultImage = location?.[`${world.weather}-${period}`] ?? null;
-	const sceneImage = currentNode.image && currentNode.image.trim() !== ''
-		? currentNode.image
-		: locationDefaultImage;
-	const sceneBackground = sceneImage
-		? { backgroundImage: `url(${base}img/` + sceneImage + ')' }
-		: undefined;
-	const spriteSrc = currentNode.sprite ? `${base}img/` + currentNode.sprite : null;
+	useEffect(() => {
+		sceneRef.current?.focus();
+	}, [nodeId]);
+
+
+	///// menu management
+	const openMenu = (menu) => {
+		setSidebarOpen(false);
+		setActiveMenu(menu);
+	};
+	const closeMenu = () => setActiveMenu(null);
+
+	// get location
+	useEffect(() => {
+		if (currentNode?.location)
+			setActiveLocation(currentNode.location);
+	}, [currentNode?.location]);
+
+
+	///// theme on/off and language
+	useEffect(() => {
+		document.documentElement.classList.toggle('dark', theme === 'dark');
+		try { localStorage.setItem('theme', theme); } catch { /* sin storage, no pasa nada */ }
+	}, [theme]);
+	const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+
+	const lang = (i18n.resolvedLanguage ?? 'en').slice(0, 2);
+	const toggleLang = () => i18n.changeLanguage(lang === 'es' ? 'en' : 'es');
+
+	if (!currentNode) {
+		return (
+			<main>
+				<p>Error: {nodeId} doesn't exist</p>
+			</main>
+		)
+	}
+
+
+	///////////////////////////////////////////////	
+	/////////////////  HTML  //////////////////////
+	///////////////////////////////////////////////
 
 	return (
-		<main className="min-h-screen m-0 flex flex-row gap-0 text-brown-med">
+		<main className="min-h-screen min-h-screen m-0 flex flex-row gap-0 text-brown-med">
 			{/* component for sidebar, only mobile */}
 			{sidebarOpen && (
 				<button
@@ -282,23 +149,24 @@ function Game() {
 			{/* aside will be a sidebar with a menu button on mobile and fixed in tablet/pc */}
 			<aside id="side-menu"
 				className={[
-					'flex flex-col overflow-y-auto fixed inset-y-0 left-0 z-40 w-3/4 max-w-sm items-center',
+					'flex flex-col overflow-y-auto fixed inset-y-0 left-0 z-40 w-100 items-center',
 					'transition-transform duration-300',
 					sidebarOpen ? 'translate-x-0' : '-translate-x-full',
 					'md:sticky md:top-0 md:h-screen md:w-72 lg:w-80 xl:w-96 md:max-w-none md:translate-x-0 md:shrink-0 md:self-start',
 					'bg-gradient-to-t from-green-dark to-green-med'
 				].join(' ')}
 			>
+				<div className="absolute w-full h-full diagonal-bg z-0"></div>
 				{/* player character sprite*/}
-				<div id="pc-image" className="flex w-full shrink-0 justify-center p-4 diagonal-bg">
+				<div id="pc-image" className="flex w-full shrink-0 justify-center p-4 z-10">
 					<img alt="" className="aspect-[3/4] h-[50vh] max-h-120 min-h-48 rounded-xl border-4 border-yellow-light bg-amber-100/50 object-cover shadow-lg" />
 				</div>
 				{/* phone menu */}
-				<nav id="phone" aria-label="Menu" className="flex w-full flex-1 items-center justify-center p-1 diagonal-bg">
+				<nav id="phone" aria-label="Menu" className="flex w-full flex-1 items-center justify-center p-1 z-10">
 					<PhoneMenu apps={phoneApps} time={formatTime(world.clock)} background={`${base}img/bg-placeholder.png`} />
 				</nav>
 				{/* minimap */}
-				<div id="minimap" className="w-full shrink-0 p-4 diagonal-bg">
+				<div id="minimap" className="w-full shrink-0 p-4 z-10">
 					<img alt="" className="aspect-[16/10] w-full rounded-xl border-4 border-yellow-light bg-amber-100/50 object-cover shadow-lg" />
 				</div>
 			</aside>
@@ -412,7 +280,7 @@ function Game() {
 						</div>
 
 						<div id="buttons" className="bg-background-tone-1-light flex flex-col flex-1 p-4 gap-4 overflow-auto">
-							<nav aria-label="options" className="mx-auto w-full max-w-3xl">
+							<nav aria-label="options" className="w-full">
 								<ChoiceList choices={choices} onChoose={choose} />
 							</nav>
 						</div>

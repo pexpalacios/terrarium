@@ -8,7 +8,7 @@ import { far } from '@fortawesome/free-regular-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
 library.add(fas, far, fab)
 
-import { ALL_BUGS } from '../systems/spawn.js';
+import { ALL_BUGS } from '../systems/bugs.js';
 const base = import.meta.env.BASE_URL;
 
 function Catalogue({ catalogue, onClose }) {

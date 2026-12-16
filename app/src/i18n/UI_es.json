@@ -1,7 +1,7 @@
 {
 	"bug": {
-		"caught": "¡Has cazado {{name}}!",
-		"first": "¡Nuevo bicho! Has cazado {{name}} por primera vez!"
+		"caught": "¡Has cazado {{name_es}}!",
+		"first": "¡Nuevo bicho! Has cazado {{name_es}} por primera vez!"
 	},
 	"init-menu": {
 		"undertitle": "Primera, crea tu cazabichos",
