@@ -1,7 +1,7 @@
 {
 	"scene_01": {
 		"init": true,
-		"location": "flower_field",
+		"location": "field",
 		"text": [
 			"Hi, welcome to the tutorial!",
 			"You find yourself in the flower field just outside town. It expands up to a couple hundred meters, then the forest starts.",
@@ -27,7 +27,7 @@
 	},
 
 	"scene_02": {
-		"location": "flower_field",
+		"location": "forest",
 		"text": [
 			"With this new information you feel like catching something."
 		],

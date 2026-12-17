@@ -17,7 +17,8 @@ import { useBugs } from '../systems/bugs.js'
 
 import Catalogue from './Catalogue.jsx'
 import PhoneMenu from './PhoneMenu.jsx'
-import  ChoiceList from '../components/choices.jsx'
+import ChoiceList from '../components/choices.jsx'
+import Minimap from './Minimap.jsx'
 
 // 
 // MAIN GAME FUNCTION 
@@ -167,7 +168,8 @@ function Game() {
 				</nav>
 				{/* minimap */}
 				<div id="minimap" className="w-full shrink-0 p-4 z-10">
-					<img alt="" className="aspect-[16/10] w-full rounded-xl border-4 border-yellow-light bg-amber-100/50 object-cover shadow-lg" />
+					{/* <img alt="" className="aspect-[16/10] w-full rounded-xl border-4 border-yellow-light bg-amber-100/50 object-cover shadow-lg" /> */}
+					<Minimap currentLocation={activeLocation}></Minimap>
 				</div>
 			</aside>
 			{/* Game section */}
@@ -254,7 +256,7 @@ function Game() {
 					</div>
 					{/* Story mode */}
 						<div id="story" className="bg-background-tone-2-light p-8 shrink-0">
-							<article id="scene-image" className="relative w-full min-h-48 bg-background-tone-2-light bg-cover bg-cover bg-repeat-x overflow-hidden bg-blue-500"
+							<article id="scene-image" className="relative w-full min-h-32 md:min-h-64 bg-background-tone-1-light bg-cover bg-cover bg-repeat-x overflow-hidden"
 								style={sceneBackground}>
 								{(location?.spots ?? []).map((spot) => {
 									const spawn = spawns.find((s) => s.spotId === spot.id);
