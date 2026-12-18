@@ -1,0 +1,10 @@
+{
+	"dialogue_00": {
+		"speaker": "Someone",
+		"sprite":"npc-placeholder.png",
+		"alt": "some npc",
+		"choices": [
+			{ "id": "talk", "target": "tutorial_00" }
+		]
+	}
+}

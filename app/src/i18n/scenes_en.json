@@ -1,0 +1,14 @@
+{
+	"tutorial_00": {
+		"text": [
+			"Hi and welcome to terrarium.",
+			"This is a test to see if texts and translation works."
+		],
+		"choices": {
+			"talk": {
+				"text": "First choice",
+				"hint": "hint"
+			}
+		}
+	}
+}

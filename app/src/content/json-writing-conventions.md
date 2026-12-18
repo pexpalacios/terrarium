@@ -9,10 +9,27 @@
 	"image": "url", //should be routed to public/img/ by default. can be changed later
 	"alt": "for the image",
 	"choices": [
-		{ "text": "", "target": "next scene id" },
-		{ "text": "", "target": "next scene id" }
+		{ "id": "id", "icon": "", "time": 0, "target": "next scene id" },
+		{ "id": "id", "icon": "", "time": 0, "target": "next scene id" }
 	]
 },
+
+"secene id": {
+	"text": [
+		"",
+		""
+	],
+	"choices": {
+		"id": {
+			"text": "",
+			"hint": ""
+		},
+		"id": {
+			"text": "",
+			"hint": ""
+		},
+	}
+}
 
 ### Dialogues
 

@@ -1,0 +1,16 @@
+{
+	"tutorial_00": {
+		"init": true,
+		"location": "university",
+		"image": "",
+		"alt": "for the image",
+		"choices": [
+			{
+				"id": "talk",
+				"icon": "fa-solid fa-comments",
+				"time": 60, 
+				"target": "dialogue_00" 
+			}
+		]
+	}
+}

@@ -5,9 +5,9 @@ const locations = Object.entries(locationsData).map(([id]) => ({ id }));
 export const ALL_LOCATIONS = locations;
 
 const MINIMAP_LAYOUT = [
-	["forest", "forest", "forest", "field", "field", "bugshop", "bakery", "cafe"],
-	["forest", "forest", "lake", "field", "university", "park", "florist", "beach"],
-	["cave", "forest", "forest", "field", "field", "house", "shoppingcenter", "arcade"],
+	["forest-deep-north", "forest-medium-north", "forest-north", "field-deep-north", "field-north", "bugshop", "bakery", "cafe"],
+	["forest-deep", "forest-medium", "lake", "field-deep", "university", "park", "florist", "beach"],
+	["cave", "forest-medium-south", "forest-south", "field-deep-south", "field-south", "house", "shoppingcenter", "arcade"],
 ];
 
 function Minimap({ currentLocation }) {

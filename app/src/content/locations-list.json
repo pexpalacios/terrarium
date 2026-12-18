@@ -1,6 +1,144 @@
 {
 	"field": {
-		"minimap-icon": "",
+		"minimap-icon": "fieldicon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "bg-dawn-ph.png",
+			"sunny-noon": "bg-noon-ph.png",
+			"sunny-sunset": "bg-sunset-ph.png",
+			"sunny-night": "bg-night-ph.png",
+			"cloudy-dawn": "bg-dawncloudy-ph.png",
+			"cloudy-noon": "bg-nooncloudy-ph.png",
+			"cloudy-sunset": "bg-sunsetcloudy-ph.png",
+			"cloudy-night": "bg-nightcloudy-ph.png",
+			"rainy-dawn": "bg-dawnrainy-ph.png",
+			"rainy-noon": "bg-noonrainy-ph.png",
+			"rainy-sunset": "bg-sunsetrainy-ph.png",
+			"rainy-night": "bg-nightrainy-ph.png"
+		},
+		"minigame": "null"
+	},
+	"field-north": {
+		"minimap-icon": "fieldicon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "bg-dawn-ph.png",
+			"sunny-noon": "bg-noon-ph.png",
+			"sunny-sunset": "bg-sunset-ph.png",
+			"sunny-night": "bg-night-ph.png",
+			"cloudy-dawn": "bg-dawncloudy-ph.png",
+			"cloudy-noon": "bg-nooncloudy-ph.png",
+			"cloudy-sunset": "bg-sunsetcloudy-ph.png",
+			"cloudy-night": "bg-nightcloudy-ph.png",
+			"rainy-dawn": "bg-dawnrainy-ph.png",
+			"rainy-noon": "bg-noonrainy-ph.png",
+			"rainy-sunset": "bg-sunsetrainy-ph.png",
+			"rainy-night": "bg-nightrainy-ph.png"
+		},
+		"minigame": "null"
+	},
+	"field-south": {
+		"minimap-icon": "fieldicon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "bg-dawn-ph.png",
+			"sunny-noon": "bg-noon-ph.png",
+			"sunny-sunset": "bg-sunset-ph.png",
+			"sunny-night": "bg-night-ph.png",
+			"cloudy-dawn": "bg-dawncloudy-ph.png",
+			"cloudy-noon": "bg-nooncloudy-ph.png",
+			"cloudy-sunset": "bg-sunsetcloudy-ph.png",
+			"cloudy-night": "bg-nightcloudy-ph.png",
+			"rainy-dawn": "bg-dawnrainy-ph.png",
+			"rainy-noon": "bg-noonrainy-ph.png",
+			"rainy-sunset": "bg-sunsetrainy-ph.png",
+			"rainy-night": "bg-nightrainy-ph.png"
+		},
+		"minigame": "null"
+	},
+	"field-deep": {
+		"minimap-icon": "fieldicon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "bg-dawn-ph.png",
+			"sunny-noon": "bg-noon-ph.png",
+			"sunny-sunset": "bg-sunset-ph.png",
+			"sunny-night": "bg-night-ph.png",
+			"cloudy-dawn": "bg-dawncloudy-ph.png",
+			"cloudy-noon": "bg-nooncloudy-ph.png",
+			"cloudy-sunset": "bg-sunsetcloudy-ph.png",
+			"cloudy-night": "bg-nightcloudy-ph.png",
+			"rainy-dawn": "bg-dawnrainy-ph.png",
+			"rainy-noon": "bg-noonrainy-ph.png",
+			"rainy-sunset": "bg-sunsetrainy-ph.png",
+			"rainy-night": "bg-nightrainy-ph.png"
+		},
+		"minigame": "null"
+	},
+	"field-deep-north": {
+		"minimap-icon": "fieldicon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "bg-dawn-ph.png",
+			"sunny-noon": "bg-noon-ph.png",
+			"sunny-sunset": "bg-sunset-ph.png",
+			"sunny-night": "bg-night-ph.png",
+			"cloudy-dawn": "bg-dawncloudy-ph.png",
+			"cloudy-noon": "bg-nooncloudy-ph.png",
+			"cloudy-sunset": "bg-sunsetcloudy-ph.png",
+			"cloudy-night": "bg-nightcloudy-ph.png",
+			"rainy-dawn": "bg-dawnrainy-ph.png",
+			"rainy-noon": "bg-noonrainy-ph.png",
+			"rainy-sunset": "bg-sunsetrainy-ph.png",
+			"rainy-night": "bg-nightrainy-ph.png"
+		},
+		"minigame": "null"
+	},
+	"field-deep-south": {
+		"minimap-icon": "fieldicon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "bg-dawn-ph.png",
+			"sunny-noon": "bg-noon-ph.png",
+			"sunny-sunset": "bg-sunset-ph.png",
+			"sunny-night": "bg-night-ph.png",
+			"cloudy-dawn": "bg-dawncloudy-ph.png",
+			"cloudy-noon": "bg-nooncloudy-ph.png",
+			"cloudy-sunset": "bg-sunsetcloudy-ph.png",
+			"cloudy-night": "bg-nightcloudy-ph.png",
+			"rainy-dawn": "bg-dawnrainy-ph.png",
+			"rainy-noon": "bg-noonrainy-ph.png",
+			"rainy-sunset": "bg-sunsetrainy-ph.png",
+			"rainy-night": "bg-nightrainy-ph.png"
+		},
+		"minigame": "null"
+	},
+	"forest-north": {
+		"minimap-icon": "foresticon",
 		"spots": [
 			{"id": "loc-1", "x": 15, "y": 70},
 			{"id": "loc-2", "x": 45, "y": 80},
@@ -22,8 +160,146 @@
 		},
 		"minigame": "null"
 	},
-	"forest": {
-		"minimap-icon": "",
+	"forest-south": {
+		"minimap-icon": "foresticon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "",
+			"sunny-noon": "",
+			"sunny-sunset": "",
+			"sunny-night": "",
+			"cloudy-dawn": "",
+			"cloudy-noon": "",
+			"cloudy-sunset": "",
+			"cloudy-night": "",
+			"rainy-dawn": "",
+			"rainy-noon": "",
+			"rainy-sunset": "",
+			"rainy-night": ""
+		},
+		"minigame": "null"
+	},
+	"forest-medium": {
+		"minimap-icon": "foresticon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "",
+			"sunny-noon": "",
+			"sunny-sunset": "",
+			"sunny-night": "",
+			"cloudy-dawn": "",
+			"cloudy-noon": "",
+			"cloudy-sunset": "",
+			"cloudy-night": "",
+			"rainy-dawn": "",
+			"rainy-noon": "",
+			"rainy-sunset": "",
+			"rainy-night": ""
+		},
+		"minigame": "null"
+	},
+	"forest-medium-north": {
+		"minimap-icon": "foresticon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "",
+			"sunny-noon": "",
+			"sunny-sunset": "",
+			"sunny-night": "",
+			"cloudy-dawn": "",
+			"cloudy-noon": "",
+			"cloudy-sunset": "",
+			"cloudy-night": "",
+			"rainy-dawn": "",
+			"rainy-noon": "",
+			"rainy-sunset": "",
+			"rainy-night": ""
+		},
+		"minigame": "null"
+	},
+	"forest-medium-south": {
+		"minimap-icon": "foresticon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "",
+			"sunny-noon": "",
+			"sunny-sunset": "",
+			"sunny-night": "",
+			"cloudy-dawn": "",
+			"cloudy-noon": "",
+			"cloudy-sunset": "",
+			"cloudy-night": "",
+			"rainy-dawn": "",
+			"rainy-noon": "",
+			"rainy-sunset": "",
+			"rainy-night": ""
+		},
+		"minigame": "null"
+	},
+	"forest-deep": {
+		"minimap-icon": "foresticon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "",
+			"sunny-noon": "",
+			"sunny-sunset": "",
+			"sunny-night": "",
+			"cloudy-dawn": "",
+			"cloudy-noon": "",
+			"cloudy-sunset": "",
+			"cloudy-night": "",
+			"rainy-dawn": "",
+			"rainy-noon": "",
+			"rainy-sunset": "",
+			"rainy-night": ""
+		},
+		"minigame": "null"
+	},
+	"forest-deep-north": {
+		"minimap-icon": "foresticon",
+		"spots": [
+			{"id": "loc-1", "x": 15, "y": 70},
+			{"id": "loc-2", "x": 45, "y": 80},
+			{"id": "loc-3", "x": 75, "y": 60}
+		] ,
+		"bg-img": {
+			"sunny-dawn": "",
+			"sunny-noon": "",
+			"sunny-sunset": "",
+			"sunny-night": "",
+			"cloudy-dawn": "",
+			"cloudy-noon": "",
+			"cloudy-sunset": "",
+			"cloudy-night": "",
+			"rainy-dawn": "",
+			"rainy-noon": "",
+			"rainy-sunset": "",
+			"rainy-night": ""
+		},
+		"minigame": "null"
+	},
+	"forest-deep-south": {
+		"minimap-icon": "foresticon",
 		"spots": [
 			{"id": "loc-1", "x": 15, "y": 70},
 			{"id": "loc-2", "x": 45, "y": 80},

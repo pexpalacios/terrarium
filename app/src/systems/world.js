@@ -30,7 +30,7 @@ export const getPeriod = (clock) => {
 	const period = DEFAULT_PERIODS;
 	const hour = getMinuteOfDay(clock) / MINUTES_PER_HOUR;
 
-	if (hour >= period.night || hour < period.dawn)
+	if (hour >= period.night && hour < period.dawn)
 		return 'night';
 	if (hour >= period.sunset)
 		return 'sunset';
@@ -109,7 +109,7 @@ export const advanceWeather = (weather, fromTotal, toTotal, rng = Math.random) =
 // this is to get the right image for the scene
 export function getVisuals(node, location, weather, period) {
 	const base = import.meta.env.BASE_URL;
-	const defaultImage = location?.[`${weather}-${period}`] ?? null;
+	const defaultImage = location?.[`bg-img`][`${weather}-${period}`] ?? null;
 	const image = node.image?.trim() ? node.image : defaultImage;
 
 	return {

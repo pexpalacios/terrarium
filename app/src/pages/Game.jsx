@@ -10,7 +10,7 @@ import { fab } from '@fortawesome/free-brands-svg-icons'
 library.add(fas, far, fab)
 
 import { useSaves } from '../systems/saves.js'
-import { modules, nodes, idFromHash, hasRequirements } from '../systems/nodes.js'
+import { getNodes, idFromHash, hasRequirements } from '../systems/nodes.js'
 import locations from '../content/locations-list.json'
 import { advanceWeather, WEATHER_INFO, advanceClock, getPeriod, formatTime, getVisuals, createWorld } from '../systems/world.js'
 import { useBugs } from '../systems/bugs.js'
@@ -34,6 +34,9 @@ function Game() {
 	const [catalogue, setCatalogue] = useState({});
 	const sceneRef = useRef(null);
 
+	const lang = (i18n.resolvedLanguage ?? 'en').slice(0, 2);
+	const toggleLang = () => i18n.changeLanguage(lang === 'es' ? 'en' : 'es');
+	const nodes = getNodes(lang);
 	const base = import.meta.env.BASE_URL;
 	const currentNode = nodes[nodeId];
 	const choices = (currentNode.choices ?? []).filter((e) => hasRequirements(e.requires, state));
@@ -77,6 +80,7 @@ function Game() {
 			return 'light';
 		}
 	});
+
 	const { sceneBackground, spriteSrc } = getVisuals(currentNode, location, world.weather, period);
 	const phoneApps = [
 		{ id: 'catalogue', icon: 'fa-solid fa-bug', label: 'Catalogue', onClick: () => openMenu('catalogue') },
@@ -119,9 +123,6 @@ function Game() {
 		try { localStorage.setItem('theme', theme); } catch { /* sin storage, no pasa nada */ }
 	}, [theme]);
 	const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-
-	const lang = (i18n.resolvedLanguage ?? 'en').slice(0, 2);
-	const toggleLang = () => i18n.changeLanguage(lang === 'es' ? 'en' : 'es');
 
 	if (!currentNode) {
 		return (
@@ -249,14 +250,14 @@ function Game() {
 						{announcement && (
 							<p className="rounded-xl border-2 border-brown-light bg-background-tone-1-light p-4 font-balsamiq text-brown-light text-center slidein">
 								{announcement.isNew
-									? t('bug.first', { name: announcement.bug.name })
-									: t('bug.caught', { name: announcement.bug.name })}
+									? t('bug.first', { name: announcement.bug.name[lang] })
+									: t('bug.caught', { name: announcement.bug.name[lang] })}
 							</p>
 						)}
 					</div>
 					{/* Story mode */}
 						<div id="story" className="bg-background-tone-2-light p-8 shrink-0">
-							<article id="scene-image" className="relative w-full min-h-32 md:min-h-64 bg-background-tone-1-light bg-cover bg-cover bg-repeat-x overflow-hidden"
+							<article id="scene-image" className="relative w-full aspect-[4/3] md:aspect-[5/1] overflow-hidden bg-cover bg-center bg-no-repeat"
 								style={sceneBackground}>
 								{(location?.spots ?? []).map((spot) => {
 									const spawn = spawns.find((s) => s.spotId === spot.id);

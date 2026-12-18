@@ -36,7 +36,8 @@ export function useBugs({ location, locationKey, period, weather, catalogue, set
 
 	const catchBug = (spotId) => {
 		const spawn = spawns.find((s) => s.spotId === spotId);
-		if (!spawn) return;
+		if (!spawn)
+			return;
 		const { bug } = spawn;
 		const isNew = !catalogue[bug.id];
 		setSpawns((prev) => prev.filter((s) => s.spotId !== spotId));
@@ -45,7 +46,8 @@ export function useBugs({ location, locationKey, period, weather, catalogue, set
 	};
 
 	useEffect(() => {
-		if (!announcement) return;
+		if (!announcement)
+			return;
 		const id = setTimeout(() => setAnnouncement(null), 1000);
 		return () => clearTimeout(id);
 	}, [announcement]);

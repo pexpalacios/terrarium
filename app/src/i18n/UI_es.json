@@ -1,11 +1,15 @@
 {
 	"bug": {
-		"caught": "¡Has cazado {{name_es}}!",
-		"first": "¡Nuevo bicho! Has cazado {{name_es}} por primera vez!"
+		"caught": "¡Has cazado {{name}}!",
+		"first": "¡Nuevo bicho! Has cazado {{name}} por primera vez!"
 	},
 	"init-menu": {
 		"undertitle": "Primera, crea tu cazabichos",
-		"": ""
+		"face-items": "Cara",
+		"hair-items": "Pelo",
+		"top-items": "Parte de arriba",
+		"bottom-items": "Parte de abajo",
+		"feet-items": "Pies"
 	},
 	"buttons": {
 		"import": "Importar partida",

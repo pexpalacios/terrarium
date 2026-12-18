@@ -1,0 +1,14 @@
+{
+	"dialogue_00": {
+		"text": [
+			"Hola, soy un NPC",
+			"lalalalalalallalalalalalalalal."
+		],
+		"choices": {
+			"talk": {
+				"text": "Dejar de hablar",
+				"hint": "Pista"
+			}
+		}
+	}
+}

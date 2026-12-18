@@ -31,7 +31,7 @@ function ChoiceList({ choices, onChoose }) {
 				choose(choices[n - 1]);
 		};
 		window.addEventListener('keydown', onKeyDown);
-		return () => window.removeEventListener('keydown', onKeyDown);
+		return () => window.removeEventListener('keydown', onKeyDown);1
 	});
 	
 	return (

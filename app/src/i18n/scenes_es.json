@@ -1,0 +1,14 @@
+{
+	"tutorial_00": {
+		"text": [
+			"Hola y bienvenido a Terrarium.",
+			"Esto es una prueba de escena y texto para ver que todo funciona."
+		],
+		"choices": {
+			"talk": {
+				"text": "Elección uno",
+				"hint": "Pista"
+			}
+		}
+	}
+}

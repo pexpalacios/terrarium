@@ -1,9 +1,8 @@
 {
 	"bug_00": {
-		"name": "ladybug",
-		"name_es": "una mariquita",
+		"name": {"en": "ladybug", "es": "una mariquita"},
 		"color": "#a12a38",
-		"locations": ["flower_field"],
+		"locations": ["field"],
 		"time": ["sunset", "night"],
 		"weather": ["cloudy", "rainy"],
 		"probability": 0.5,
@@ -11,10 +10,9 @@
 		"locked": "lol.png"
 	},
 	"bug_01": {
-		"name": "bee",
-		"name_es": "una abeja",
+		"name": {"en": "bee", "es": "una abeja"},
 		"color": "#332d29",
-		"locations": ["flower_field"],
+		"locations": ["field"],
 		"time": ["dawn", "noon", "sunset", "night"],
 		"weather": ["sunny", "cloudy", "rainy"],
 		"probability": 1,
@@ -22,9 +20,9 @@
 		"locked": "lol.png"
 	},
 	"bug_02": {
-		"name": "snail",
+		"name": {"en": "snail", "es": "un caracol"},
 		"color": "#5d7d48",
-		"locations": ["flower_field"],
+		"locations": ["field"],
 		"time": ["dawn", "noon", "sunset", "night"],
 		"weather": ["rainy"],
 		"probability": 1,
@@ -32,9 +30,9 @@
 		"locked": "lol.png"
 	},
 	"bug_03": {
-		"name": "dragonfly",
+		"name": {"en": "dragonfly", "es": "una libelula"},
 		"color": "#487fc2",
-		"locations": ["flower_field"],
+		"locations": ["field"],
 		"time": ["dawn", "noon"],
 		"weather": ["sunny"],
 		"probability": 0.8,
@@ -44,7 +42,7 @@
 	"bug_04": {
 		"name": "dragonfly",
 		"color": "#487fc2",
-		"locations": ["flower_field"],
+		"locations": ["field"],
 		"time": ["dawn", "noon"],
 		"weather": ["sunny"],
 		"probability": 0.8,
@@ -54,7 +52,7 @@
 	"bug_05": {
 		"name": "dragonfly",
 		"color": "#487fc2",
-		"locations": ["flower_field"],
+		"locations": ["field"],
 		"time": ["dawn", "noon"],
 		"weather": ["sunny"],
 		"probability": 0.8,
@@ -64,7 +62,7 @@
 	"bug_06": {
 		"name": "dragonfly",
 		"color": "#487fc2",
-		"locations": ["flower_field"],
+		"locations": ["field"],
 		"time": ["dawn", "noon"],
 		"weather": ["sunny"],
 		"probability": 0.8,
